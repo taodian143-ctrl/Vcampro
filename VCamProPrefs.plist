@@ -1,0 +1,3 @@
+{
+ entry = { bundle = VCamProPrefs; cell = PSLinkCell; detail = VCamRootListController; label = VCamPro; };
+}
