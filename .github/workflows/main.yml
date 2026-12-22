@@ -8,24 +8,29 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bash curl git make perl python3
+
       - name: Install Theos
         run: |
-          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
-      - name: Build rootless Debian package
+      - name: Build VCamPro
         run: |
           export THEOS="$HOME/theos"
-          make package
+          make clean
+          make package THEOS_PACKAGE_SCHEME=rootless
 
-      - name: Upload Debian package
-        if: success()
+      - name: Upload DEB
         uses: actions/upload-artifact@v4
         with:
           name: VCamPro-deb
